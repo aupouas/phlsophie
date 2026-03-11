@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Message Romantique — Ayoub Asahssah</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6b0f2b;
+    --rose:     #c0395a;
+    --blush:    #f7cfd8;
+    --gold:     #c9973a;
+    --cream:    #fdf8f2;
+    --ink:      #1e0910;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 20%, #3a0a1a 0%, #0d0408 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'EB Garamond', serif;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem 1rem;
+  }
+
+  /* ── Stars background ── */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50%       { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  /* ── Floating rose petals ── */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1rem;
+    opacity: 0;
+    animation: driftDown linear infinite;
+    z-index: 0;
+  }
+  @keyframes driftDown {
+    0%   { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(105vh) translateX(40px) rotate(540deg); opacity: 0; }
+  }
+
+  /* ── Letter envelope opening ── */
+  .envelope-wrap {
+    position: relative; z-index: 10;
+    animation: appearUp 1.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes appearUp {
+    from { opacity: 0; transform: translateY(60px) scale(0.92); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── The letter ── */
+  .letter {
+    position: relative;
+    width: min(560px, 94vw);
+    background: var(--cream);
+    border-radius: 4px 4px 8px 8px;
+    box-shadow:
+      0 2px 0 var(--gold),
+      0 30px 80px rgba(0,0,0,0.6),
+      0 60px 120px rgba(107,15,43,0.3);
+    overflow: hidden;
+    color: var(--ink);
+  }
+
+  /* Wax seal top decoration */
+  .letter-top {
+    background: linear-gradient(135deg, var(--burgundy) 0%, #9a1a38 100%);
+    height: 10px;
+  }
+
+  .letter-inner {
+    padding: 3rem 3.5rem 2.5rem;
+    position: relative;
+  }
+
+  /* Watermark */
+  .letter-inner::before {
+    content: '♥';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14rem;
+    color: rgba(192,57,90,0.04);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* Border lines */
+  .letter-inner::after {
+    content: '';
+    position: absolute;
+    inset: 1.5rem;
+    border: 1px solid rgba(192,57,90,0.12);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .date-line {
+    text-align: right;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #9a7060;
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .greeting {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    animation: fadeWord 1s 0.8s ease both;
+  }
+
+  .body-text {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: #2e1018;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .body-text p { margin-bottom: 1.1rem; }
+  .body-text p:last-child { margin-bottom: 0; }
+
+  .body-text .highlight {
+    font-style: normal;
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.6rem 0;
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Closing & signature */
+  .closing {
+    font-style: italic;
+    font-size: 1rem;
+    color: #7a3040;
+    margin-bottom: 0.3rem;
+  }
+
+  .signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    color: var(--burgundy);
+    line-height: 1.2;
+    display: block;
+    animation: signatureWrite 2s 1.5s ease both;
+  }
+  @keyframes signatureWrite {
+    from { opacity: 0; transform: translateX(-12px) rotate(-2deg); }
+    to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+  }
+
+  /* Wax seal */
+  .wax-seal {
+    position: absolute;
+    bottom: -1.4rem;
+    right: 2.8rem;
+    width: 64px; height: 64px;
+    background: radial-gradient(circle at 35% 35%, #c0395a, var(--burgundy));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 18px rgba(107,15,43,0.6), inset 0 1px 2px rgba(255,255,255,0.15);
+    z-index: 20;
+    animation: sealDrop 0.6s 2.2s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes sealDrop {
+    from { transform: scale(0) rotate(-90deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  /* Bottom ribbon */
+  .letter-bottom {
+    background: linear-gradient(135deg, var(--burgundy), #9a1a38);
+    height: 8px;
+    margin-top: 2.5rem;
+  }
+
+  /* ── Action buttons below ── */
+  .actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative; z-index: 10;
+    animation: appearUp 1s 0.5s ease both;
+  }
+  .btn {
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-family: 'EB Garamond', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    letter-spacing: 0.06em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--burgundy));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(192,57,90,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(192,57,90,0.55); }
+  .btn-ghost {
+    background: transparent;
+    color: #c9a0ae;
+    border: 1px solid rgba(192,57,90,0.35);
+  }
+  .btn-ghost:hover { border-color: var(--rose); color: var(--blush); }
+
+  /* Hearts burst on click */
+  .burst { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+  .bh {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: bhUp 1.4s ease-out forwards;
+  }
+  @keyframes bhUp {
+    0%   { transform: translateY(0) scale(0.4); opacity: 1; }
+    80%  { opacity: 0.8; }
+    100% { transform: translateY(-260px) scale(1.1) rotate(25deg); opacity: 0; }
+  }
+
+  @keyframes fadeWord {
+    from { opacity:0; transform: translateY(8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── Copied toast ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(107,15,43,0.95);
+    color: var(--blush);
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: all 0.35s;
+    z-index: 999;
+    border: 1px solid rgba(192,57,90,0.4);
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="burst" id="burst"></div>
+<div class="toast" id="toast">✓ Message copié !</div>
+
+<div class="envelope-wrap">
+  <div class="letter">
+    <div class="letter-top"></div>
+
+    <div class="letter-inner">
+      <div class="date-line">Le 10 mars 2026 · Sous les étoiles…</div>
+
+      <div class="greeting">Mon Amour,</div>
+
+      <div class="body-text">
+        <p>
+          Il y a des mots qui naissent dans les profondeurs du cœur,
+          trop fragiles pour être dits à voix haute, et pourtant
+          trop puissants pour rester silencieux.
+          Ce sont ces mots-là que je t'écris ce soir.
+        </p>
+        <p>
+          Depuis que <span class="highlight">tu existes dans ma vie</span>,
+          chaque matin a une couleur nouvelle, chaque instant une saveur
+          que je n'avais jamais connue. Tu es cette lumière douce qui traverse
+          mes jours les plus sombres et les transforme en or.
+        </p>
+        <p>
+          Je t'aime dans ta façon de rire,
+          dans ton regard qui dit mille choses à la fois,
+          dans chaque petit détail que toi seule remarques.
+          <span class="highlight">Tu es mon univers entier</span> — et
+          cet univers, je veux le chérir pour toujours.
+        </p>
+        <p>
+          Sache que peu importe la distance, peu importe le temps,
+          mon cœur bat à ton nom, et chaque battement dit la même chose :
+          <span class="highlight">je suis là, pour toi, à jamais.</span>
+        </p>
+      </div>
+
+      <div class="divider">✦ ♥ ✦</div>
+
+      <p class="closing">Avec tout mon amour et toute mon âme,</p>
+      <span class="signature">Ayoub Asahssah</span>
+
+      <div class="wax-seal">💌</div>
+    </div>
+
+    <div class="letter-bottom"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="heartsBurst()">💖 Envoyer avec amour</button>
+    <button class="btn btn-ghost" onclick="copyMessage()">📋 Copier le message</button>
+  </div>
+</div>
+
+<script>
+/* ── Stars ── */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = 0.8 + Math.random() * 1.8;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}vh; left:${Math.random()*100}vw;
+    animation-duration:${2+Math.random()*4}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+/* ── Petals ── */
+const petalSymbols = ['🌹','🌸','🌺','❀','✿'];
+for (let i = 0; i < 14; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
+  p.style.cssText = `
+    left:${Math.random()*100}vw;
+    font-size:${0.6+Math.random()*0.8}rem;
+    animation-duration:${10+Math.random()*12}s;
+    animation-delay:${Math.random()*14}s;
+  `;
+  document.body.appendChild(p);
+}
+
+/* ── Hearts burst ── */
+function heartsBurst() {
+  const el = document.getElementById('burst');
+  const symbols = ['💖','💕','💗','💓','✨','🌹','💞','🌸'];
+  for (let i = 0; i < 28; i++) {
+    const h = document.createElement('div');
+    h.className = 'bh';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = (10 + Math.random()*80) + '%';
+    h.style.bottom = (20 + Math.random()*30) + '%';
+    h.style.animationDelay = (Math.random()*0.7) + 's';
+    h.style.fontSize = (0.9 + Math.random()*1.4) + 'rem';
+    el.appendChild(h);
+    setTimeout(() => h.remove(), 2200);
+  }
+}
+
+/* ── Copy ── */
+function copyMessage() {
+  const text = `Mon Amour,
+
+Il y a des mots qui naissent dans les profondeurs du cœur,
+trop fragiles pour être dits à voix haute, et pourtant
+trop puissants pour rester silencieux.
+Ce sont ces mots-là que je t'écris ce soir.
+
+Depuis que tu existes dans ma vie,
+chaque matin a une couleur nouvelle, chaque instant une saveur
+que je n'avais jamais connue. Tu es cette lumière douce qui traverse
+mes jours les plus sombres et les transforme en or.
+
+Je t'aime dans ta façon de rire,
+dans ton regard qui dit mille choses à la fois,
+dans chaque petit détail que toi seule remarques.
+Tu es mon univers entier — et
+cet univers, je veux le chérir pour toujours.
+
+Sache que peu importe la distance, peu importe le temps,
+mon cœur bat à ton nom, et chaque battement dit la même chose :
+je suis là, pour toi, à jamais.
+
+Avec tout mon amour et toute mon âme,
+Ayoub Asahssah`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  });
+}
+</script>
+</body>
+</html>
